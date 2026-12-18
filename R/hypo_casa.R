@@ -1,7 +1,7 @@
 # setwd
-setwd("/home/posmae/danilo.silva/Rede IME/ulaplm")
+#setwd("/home/posmae/danilo.silva/Rede IME/ulaplm")
 #setwd("/mnt/chromeos/removable/danvah/ulaplm")
-#setwd("D:/ulaplm")
+setwd("D:/ulaplm")
 
 # load fit_ulaplm
 source("R/ulaplm.R")
@@ -40,8 +40,8 @@ b1$alpha
 sum(b1$edf) #gam(y~X-1+s(dat1$dep))$edf
 
 # test
-w <- abs(b1$beta/sqrt(diag(b1$vcov)[1:5]))
-1 - pnorm(w)
+w <- b1$beta^2/diag(b1$vcov)[1:5]
+1 - pchisq(w, 1)
 
 # test
 I_mat <- qr.solve(qr(b1$vcov))

@@ -1,4 +1,3 @@
-
 # packs
 library(lamW)
 library(MASS)
@@ -335,13 +334,13 @@ dmax_ulaplm <- function(fit, m=rep(0,2)){
   Delta_cw <- t(fit$N * get_W1(fit$mu, fit$y)) 
   B_cw <- t(Delta_cw) %*% fit$vcov %*% Delta_cw
   eig_cw <- eigen(B_cw, symmetric=T)
-  dmax_cw <- abs(eig_cw$vectors[1,])
-  
+  dmax_cw <- abs(eig_cw$vectors[,1])
+ 
   # rp perturbation
   Delta_rp <- t(fit$N * get_W3(fit$mu, fit$y)) 
   B_rp <- t(Delta_rp) %*% fit$vcov %*% Delta_rp
   eig_rp <- eigen(B_rp, symmetric=T)
-  dmax_rp <- abs(eig_rp$vectors[1,])
+  dmax_rp <- abs(eig_rp$vectors[,1])
   measu <- list(dmax_cw=dmax_cw, dmax_rp=dmax_rp)
   
   # prep plot

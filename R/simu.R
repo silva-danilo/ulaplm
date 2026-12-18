@@ -1,7 +1,7 @@
 # setwd
-setwd("/home/posmae/danilo.silva/Rede IME/ulaplm")
+#setwd("/home/posmae/danilo.silva/Rede IME/ulaplm")
 #setwd("/mnt/chromeos/removable/danvah/ulaplm")
-#setwd("D:/ulaplm")
+setwd("D:/ulaplm")
 
 # load fit_ulaplm
 source("R/ulaplm.R")
@@ -130,7 +130,7 @@ alpha_2_n1 <- unlist(alpha_2_n1)
 alpha_2_n2 <- lapply(1:R, function(j) fit_n2[[name[j]]]$alpha[2]) 
 alpha_2_n2 <- unlist(alpha_2_n2)
 alpha_2_n3 <- lapply(1:R, function(j) fit_n3[[name[j]]]$alpha[2]) 
-alpha_2_n3 <- unlist(alpha_1_n3)
+alpha_2_n3 <- unlist(alpha_2_n3)
 boxplot(alpha_2_n1, alpha_2_n2, alpha_2_n3,
         ylab=expression(alpha[2] ~ "fitted"), col=palet[1], 
         names=c("n=50", "n=200", "n=800"))
